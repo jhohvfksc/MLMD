@@ -20,7 +20,9 @@ from sklearn.metrics import (
      classification_report,
      confusion_matrix
 )
+
 #STEP 2:Load dataset
+
 data = load_breast_cancer()
 
 X = pd.DataFrame(
@@ -39,13 +41,13 @@ print(y.value_counts())
 
 #STEP 3:Split dataset
 
-X_train, X_test, y_train, y_test = train_test_split(
+ X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
     test_size=0.20,
     random_state=42,
     stratify=y
-)
+ )
 
 print("\nTraining samples:", X_train.shape[0])
 print("Testing samples:", X_test.shape[0])
@@ -59,6 +61,7 @@ models = {
   ),
   
   "KNN": KNeighborsClassifier(),
+     
   "Decision Tree": DecisionTreeClassifier(
      random_state=42
   ),
@@ -70,15 +73,14 @@ models = {
 
 param_grids = {
   
-  "Logistic Regression": {
-    "model__C": [0.1, 1, 10],
-    "model__solver": ["liblinear"]
-  },
+   "Logistic Regression": {
+      "model__C": [0.1, 1, 10],
+      "model__solver": ["liblinear"]
+   },
   
   "KNN": {
-    
-    "model__n_neighbors": [3, 5, 7, 9],
-    "model__weights": ["uniform", "distance"]
+     "model__n_neighbors": [3, 5, 7, 9],
+     "model__weights": ["uniform", "distance"]
   },
   
   "Decision Tree": {
@@ -111,8 +113,8 @@ for model_name, model in models.items():
   print("=" * 60)
   
   pipeline = Pipeline([
-  ("scaler", StandardScaler()),
-  ("model", model)
+    ("scaler", StandardScaler()),
+    ("model", model)
   ])
   
   grid_search = GridSearchCV(
@@ -187,9 +189,9 @@ for model_name, model in models.items():
   print("\nClassification Report:")
   print(
   classification_report(
-    y_test,
-    y_pred,
-    target_names=data.target_names
+     y_test,
+     y_pred,
+     target_names=data.target_names
    )
   )
   print("\nConfusion Matrix:")
