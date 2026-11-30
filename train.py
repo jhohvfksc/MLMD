@@ -56,8 +56,8 @@ print("Testing samples:", X_test.shape[0])
 
 models = {
   
-  "Logistic Regression": LogisticRegression(
-    max_iter=5000
+  "Logistic Regression": LogisticRegression( 
+      max_iter=5000
   ),
   
   "KNN": KNeighborsClassifier(),
@@ -109,7 +109,7 @@ best_models = {}
 for model_name, model in models.items():
   
   print("/n" + "=" * 60)
-  print("running:", model_name)
+  print("Running:", model_name)
   print("=" * 60)
   
   pipeline = Pipeline([
