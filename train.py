@@ -40,7 +40,7 @@ print("\nTraining samples:", X_train.shape[0])
 print("Testing samples:", X_test.shape[0])
 #STEP 4:Define classification algorithms
 models = {
-  "Logistic regression": LogisticRegression(
+  "Logistic Regression": LogisticRegression(
     max_iter=5000
   ),
   "KNN": KNeighborsClassifier(),
