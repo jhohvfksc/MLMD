@@ -31,11 +31,11 @@ def make_prediction(model, input_data):
      input_df=pd.DataFrame(
        [sample_input],
        columns=feature_names
-   )
-   output=make_prediction(model,input_df)
-   print("Model loaded successfully!")
-   print("\nPrediction:",output["prediction"])
-   print("\nPrediction Probabilities:")
-   print("Malignant:",output["probabilities"]["malignant"])
-   print("Benign:",output["probabilities"]["benign"])
+     )
+     output=make_prediction(model,input_df)
+     print("Model loaded successfully!")
+     print("\nPrediction:",output["prediction"])
+     print("\nPrediction Probabilities:")
+     print("Malignant:",output["probabilities"]["malignant"])
+     print("Benign:",output["probabilities"]["benign"])
   
